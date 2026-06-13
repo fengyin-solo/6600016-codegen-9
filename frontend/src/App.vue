@@ -55,18 +55,44 @@
     </div>
 
     <!-- Settings -->
-    <div class="bg-gray-900 rounded-xl p-4 grid grid-cols-3 gap-4">
-      <div>
-        <label class="text-gray-400 text-sm">速度 (WPM): {{ store.wpm }}</label>
-        <input type="range" v-model.number="store.wpm" min="5" max="40" class="w-full" />
+    <div class="bg-gray-900 rounded-xl p-4">
+      <h3 class="text-amber-300 font-bold mb-3">音频设置</h3>
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div>
+          <label class="text-gray-400 text-sm">速度 (WPM): {{ store.wpm }}</label>
+          <input type="range" v-model.number="store.wpm" min="5" max="40" class="w-full" />
+        </div>
+        <div>
+          <label class="text-gray-400 text-sm">频率 (Hz): {{ store.frequency }}</label>
+          <input type="range" v-model.number="store.frequency" min="300" max="1200" class="w-full" />
+        </div>
+        <div>
+          <label class="text-gray-400 text-sm">音量: {{ store.volume.toFixed(1) }}</label>
+          <input type="range" v-model.number="store.volume" min="0" max="1" step="0.1" class="w-full" />
+        </div>
       </div>
-      <div>
-        <label class="text-gray-400 text-sm">频率 (Hz): {{ store.frequency }}</label>
-        <input type="range" v-model.number="store.frequency" min="300" max="1200" class="w-full" />
-      </div>
-      <div>
-        <label class="text-gray-400 text-sm">音量: {{ store.volume.toFixed(1) }}</label>
-        <input type="range" v-model.number="store.volume" min="0" max="1" step="0.1" class="w-full" />
+      <div class="border-t border-gray-700 pt-4">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="text-amber-300 font-semibold">环境噪声模拟</h4>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" v-model="store.noiseEnabled" class="w-5 h-5 accent-amber-500" />
+            <span class="text-gray-300 text-sm">启用噪声</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-4" :class="{ 'opacity-50 pointer-events-none': !store.noiseEnabled }">
+          <div>
+            <label class="text-gray-400 text-sm">噪声类型</label>
+            <select v-model="store.noiseType" class="w-full bg-gray-800 rounded px-3 py-2 text-white mt-1">
+              <option value="white">白噪声 (静电/收音机噪声)</option>
+              <option value="pink">粉红噪声 (雨声/风声)</option>
+              <option value="brown">棕色噪声 (低沉隆隆声)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-gray-400 text-sm">噪声音量: {{ store.noiseVolume.toFixed(2) }}</label>
+            <input type="range" v-model.number="store.noiseVolume" min="0" max="1" step="0.05" class="w-full mt-1" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
